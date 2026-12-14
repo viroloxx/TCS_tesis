@@ -1,0 +1,95 @@
+// use prisma-8
+
+model Cliente {
+  id               String     @id
+  rif              String     @unique
+  razonSocial      String
+  contactoNombre   String
+  contactoEmail    String
+  contactoTelefono String
+  activo           Boolean    @default(true)
+  proyectos        Proyecto[]
+}
+
+model Proyecto {
+  id               String          @id
+  codigo           String          @unique
+  codigoOdoo       String?
+  codigoCotizador  String?
+  modalidadPago    String?
+  nombre           String
+  clienteId        String
+  cliente          Cliente         @relation(fields: [clienteId], references: [id], onDelete: Restrict)
+  cotizacionId     String
+  responsablePMO   String
+  fechaInicio      String
+  fechaFinEstimada String
+  estado           String
+  entregables      EntregablePMO[]
+  cuotasCXC        CuotaCXC[]
+  compromisosCXP   CompromisoCXP[]
+
+  @@index([clienteId])
+}
+
+model EntregablePMO {
+  id               String     @id
+  proyectoId       String
+  proyecto         Proyecto   @relation(fields: [proyectoId], references: [id], onDelete: Cascade)
+  codigoHito       String
+  descripcion      String
+  fechaProgramada  String
+  fechaEntregaReal String?
+  estatus          String
+  porcentajeAvance Int        @default(0)
+  cuotasCXC        CuotaCXC[]
+
+  @@index([proyectoId])
+}
+
+model CuotaCXC {
+  id                 String          @id
+  proyectoId         String
+  proyecto           Proyecto        @relation(fields: [proyectoId], references: [id], onDelete: Cascade)
+  entregableId       String
+  entregable         EntregablePMO   @relation(fields: [entregableId], references: [id], onDelete: Restrict)
+  numeroCuota        Int
+  totalCuotas        Int
+  descripcion        String
+  montoUSD           Float
+  fechaVencimiento   String
+  estatus            String
+  numeroFactura      String?
+  fechaFacturacion   String?
+  fechaCobroEfectivo String?
+  bancoReceptor      String?
+  referenciaCobro    String?
+  tasaCambioAplicada Float?
+  monedaTasaAplicada String?
+  comentarios        String?
+  compromisosCXP     CompromisoCXP[]
+
+  @@index([proyectoId])
+  @@index([entregableId])
+}
+
+model CompromisoCXP {
+  id                        String   @id
+  proyectoId                String
+  proyecto                  Proyecto @relation(fields: [proyectoId], references: [id], onDelete: Cascade)
+  cuotaCxcAsociadaId        String
+  cuotaCxcAsociada          CuotaCXC @relation(fields: [cuotaCxcAsociadaId], references: [id], onDelete: Restrict)
+  proveedor                 String
+  rifProveedor              String
+  concepto                  String
+  montoUSD                  Float
+  fechaVencimientoCalculada String
+  estatus                   String
+  fechaPagoEfectivo         String?
+  soporteComprobante        String?
+  tasaCambioAplicada        Float?
+  monedaTasaAplicada        String?
+
+  @@index([proyectoId])
+  @@index([cuotaCxcAsociadaId])
+}

@@ -60,11 +60,34 @@ interface DataContextType {
 const DataContext = createContext<DataContextType | undefined>(undefined);
 
 export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [clientes] = useState<Cliente[]>(INITIAL_CLIENTES);
-  const [proyectos] = useState<Proyecto[]>(INITIAL_PROYECTOS);
+  const [clientes, setClientes] = useState<Cliente[]>(INITIAL_CLIENTES);
+  const [proyectos, setProyectos] = useState<Proyecto[]>(INITIAL_PROYECTOS);
   const [entregables, setEntregables] = useState<EntregablePMO[]>(INITIAL_ENTREGABLES);
   const [cuotasCXC, setCuotasCXC] = useState<CuotaCXC[]>(INITIAL_CUOTAS_CXC);
   const [compromisosCXP, setCompromisosCXP] = useState<CompromisoCXP[]>(INITIAL_COMPROMISOS_CXP);
+
+  // Cargar estado persistido desde PostgreSQL local al iniciar
+  useEffect(() => {
+    let cancelado = false;
+    fetch('/api/bootstrap')
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((data) => {
+        if (cancelado) return;
+        if (Array.isArray(data.clientes) && data.clientes.length > 0) setClientes(data.clientes);
+        if (Array.isArray(data.proyectos) && data.proyectos.length > 0) setProyectos(data.proyectos);
+        if (Array.isArray(data.entregables) && data.entregables.length > 0) setEntregables(data.entregables);
+        if (Array.isArray(data.cuotasCXC) && data.cuotasCXC.length > 0) setCuotasCXC(data.cuotasCXC);
+        if (Array.isArray(data.compromisosCXP) && data.compromisosCXP.length > 0) {
+          setCompromisosCXP(data.compromisosCXP);
+        }
+      })
+      .catch((err) => {
+        console.warn('API local no disponible, usando mockData en memoria:', err.message);
+      });
+    return () => {
+      cancelado = true;
+    };
+  }, []);
   const [tasaBCV, setTasaBCV] = useState<number>(TASA_BCV_INICIAL);
   const [tasaEuroBCV, setTasaEuroBCV] = useState<number | null>(null);
   const [cargandoTasaBCV, setCargandoTasaBCV] = useState<boolean>(false);
@@ -231,7 +254,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         (simulacion?.cuotasReajustadas || []).map((r) => [r.cuotaId, r])
       );
 
-      return prev.map((cuota) => {
+      const siguienteEstado = prev.map((cuota) => {
         if (cuota.proyectoId !== cuotaObjetivo.proyectoId) {
           return cuota;
         }
@@ -260,7 +283,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           return {
             ...cuota,
             montoUSD: reajuste ? reajuste.montoNuevoUSD : cuota.montoUSD,
-            estatus: 'Cobrado',
+            estatus: 'Cobrado' as const,
             fechaCobroEfectivo: fechaEfectiva,
             numeroFactura: cuota.numeroFactura || `FAC-2026-09${cuota.numeroCuota}5`,
             fechaFacturacion: cuota.fechaFacturacion || fechaEfectiva,
@@ -277,7 +300,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           if (simulacion?.liquidaTotalidad && reajuste?.seraCobrada) {
             return {
               ...cuota,
-              estatus: 'Cobrado',
+              estatus: 'Cobrado' as const,
               fechaCobroEfectivo: fechaEfectiva,
               numeroFactura: cuota.numeroFactura || `FAC-2026-09${cuota.numeroCuota}5`,
               fechaFacturacion: cuota.fechaFacturacion || fechaEfectiva,
@@ -313,6 +336,17 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
         return cuota;
       });
+
+      const cuotasModificadas = siguienteEstado.filter((c, i) => c !== prev[i]);
+      if (cuotasModificadas.length > 0) {
+        fetch('/api/cuotas-cxc/batch', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cuotas: cuotasModificadas })
+        }).catch((err) => console.error('Error guardando cobro CXC en PostgreSQL:', err));
+      }
+
+      return siguienteEstado;
     });
   };
 
@@ -326,44 +360,58 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   ) => {
     const fechaEfectiva = fechaPago || new Date().toISOString().substring(0, 10);
     setCompromisosCXP((prev) =>
-      prev.map((comp) =>
-        comp.id === compromisoId
-          ? {
-              ...comp,
-              estatus: 'Pagado',
-              fechaPagoEfectivo: fechaEfectiva,
-              soporteComprobante: soporte || comp.soporteComprobante || 'Confirmado',
-              tasaCambioAplicada: tasaCambioAplicada ?? tasaBCV,
-              monedaTasaAplicada: monedaTasaAplicada ?? 'USD'
-            }
-          : comp
-      )
+      prev.map((comp) => {
+        if (comp.id !== compromisoId) return comp;
+        const actualizado: CompromisoCXP = {
+          ...comp,
+          estatus: 'Pagado',
+          fechaPagoEfectivo: fechaEfectiva,
+          soporteComprobante: soporte || comp.soporteComprobante || 'Confirmado',
+          tasaCambioAplicada: tasaCambioAplicada ?? tasaBCV,
+          monedaTasaAplicada: monedaTasaAplicada ?? 'USD'
+        };
+        fetch(`/api/compromisos-cxp/${encodeURIComponent(compromisoId)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(actualizado)
+        }).catch((err) => console.error('Error guardando pago CXP en PostgreSQL:', err));
+        return actualizado;
+      })
     );
   };
 
   // Acción: Sincronización PMO (Cambio de fecha de entregable -> Recalcula fecha y proyección)
   const actualizarFechaEntregable = (entregableId: string, nuevaFecha: string) => {
+    const objetivo = entregables.find((ent) => ent.id === entregableId);
+    if (!objetivo) return;
+
+    const entregableActualizado: EntregablePMO = { ...objetivo, fechaProgramada: nuevaFecha };
+
     // 1. Actualizar entregable
-    let entregableActualizado: EntregablePMO | undefined;
     setEntregables((prev) =>
-      prev.map((ent) => {
-        if (ent.id === entregableId) {
-          entregableActualizado = { ...ent, fechaProgramada: nuevaFecha };
-          return entregableActualizado;
-        }
-        return ent;
-      })
+      prev.map((ent) => (ent.id === entregableId ? entregableActualizado : ent))
     );
 
-    // 2. Sincronizar cuotas asociadas al entregable
-    setCuotasCXC((prev) =>
-      prev.map((cuota) => {
-        if (cuota.entregableId === entregableId && entregableActualizado) {
-          return sincronizarFechaConEntregable(cuota, entregableActualizado);
+    // 2. Sincronizar cuotas asociadas al entregable y persistir en PostgreSQL
+    setCuotasCXC((prev) => {
+      const cuotasActualizadas: CuotaCXC[] = [];
+      const siguiente = prev.map((cuota) => {
+        if (cuota.entregableId === entregableId) {
+          const sincronizada = sincronizarFechaConEntregable(cuota, entregableActualizado);
+          cuotasActualizadas.push(sincronizada);
+          return sincronizada;
         }
         return cuota;
-      })
-    );
+      });
+
+      fetch(`/api/entregables/${encodeURIComponent(entregableId)}/fecha`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fechaProgramada: nuevaFecha, cuotasActualizadas })
+      }).catch((err) => console.error('Error guardando fecha PMO en PostgreSQL:', err));
+
+      return siguiente;
+    });
   };
 
   const actualizarTasaBCV = (nuevaTasa: number) => {

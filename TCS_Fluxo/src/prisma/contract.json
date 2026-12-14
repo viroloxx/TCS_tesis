@@ -1,0 +1,1435 @@
+{
+  "formatVersion": 1,
+  "targetFamily": "sql",
+  "target": "postgres",
+  "profileHash": "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310",
+  "roots": {
+    "Cliente": {
+      "model": "Cliente",
+      "namespace": "public"
+    },
+    "CompromisoCXP": {
+      "model": "CompromisoCXP",
+      "namespace": "public"
+    },
+    "CuotaCXC": {
+      "model": "CuotaCXC",
+      "namespace": "public"
+    },
+    "EntregablePMO": {
+      "model": "EntregablePMO",
+      "namespace": "public"
+    },
+    "Proyecto": {
+      "model": "Proyecto",
+      "namespace": "public"
+    }
+  },
+  "domain": {
+    "namespaces": {
+      "public": {
+        "models": {
+          "Cliente": {
+            "fields": {
+              "activo": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "contactoEmail": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "contactoNombre": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "contactoTelefono": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "razonSocial": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "rif": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "proyectos": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "clienteId"
+                  ]
+                },
+                "to": {
+                  "model": "Proyecto",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "activo": {
+                  "column": "activo"
+                },
+                "contactoEmail": {
+                  "column": "contactoEmail"
+                },
+                "contactoNombre": {
+                  "column": "contactoNombre"
+                },
+                "contactoTelefono": {
+                  "column": "contactoTelefono"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "razonSocial": {
+                  "column": "razonSocial"
+                },
+                "rif": {
+                  "column": "rif"
+                }
+              },
+              "namespaceId": "public",
+              "table": "Cliente"
+            }
+          },
+          "CompromisoCXP": {
+            "fields": {
+              "concepto": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "cuotaCxcAsociadaId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "estatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "fechaPagoEfectivo": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "fechaVencimientoCalculada": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "monedaTasaAplicada": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "montoUSD": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
+              },
+              "proveedor": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "proyectoId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "rifProveedor": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "soporteComprobante": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "tasaCambioAplicada": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "cuotaCxcAsociada": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "cuotaCxcAsociadaId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "CuotaCXC",
+                  "namespace": "public"
+                }
+              },
+              "proyecto": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "proyectoId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Proyecto",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "concepto": {
+                  "column": "concepto"
+                },
+                "cuotaCxcAsociadaId": {
+                  "column": "cuotaCxcAsociadaId"
+                },
+                "estatus": {
+                  "column": "estatus"
+                },
+                "fechaPagoEfectivo": {
+                  "column": "fechaPagoEfectivo"
+                },
+                "fechaVencimientoCalculada": {
+                  "column": "fechaVencimientoCalculada"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "monedaTasaAplicada": {
+                  "column": "monedaTasaAplicada"
+                },
+                "montoUSD": {
+                  "column": "montoUSD"
+                },
+                "proveedor": {
+                  "column": "proveedor"
+                },
+                "proyectoId": {
+                  "column": "proyectoId"
+                },
+                "rifProveedor": {
+                  "column": "rifProveedor"
+                },
+                "soporteComprobante": {
+                  "column": "soporteComprobante"
+                },
+                "tasaCambioAplicada": {
+                  "column": "tasaCambioAplicada"
+                }
+              },
+              "namespaceId": "public",
+              "table": "CompromisoCXP"
+            }
+          },
+          "CuotaCXC": {
+            "fields": {
+              "bancoReceptor": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "comentarios": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "descripcion": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "entregableId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "estatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "fechaCobroEfectivo": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "fechaFacturacion": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "fechaVencimiento": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "monedaTasaAplicada": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "montoUSD": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
+              },
+              "numeroCuota": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "numeroFactura": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "proyectoId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "referenciaCobro": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "tasaCambioAplicada": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
+              },
+              "totalCuotas": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "compromisosCXP": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "cuotaCxcAsociadaId"
+                  ]
+                },
+                "to": {
+                  "model": "CompromisoCXP",
+                  "namespace": "public"
+                }
+              },
+              "entregable": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "entregableId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "EntregablePMO",
+                  "namespace": "public"
+                }
+              },
+              "proyecto": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "proyectoId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Proyecto",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "bancoReceptor": {
+                  "column": "bancoReceptor"
+                },
+                "comentarios": {
+                  "column": "comentarios"
+                },
+                "descripcion": {
+                  "column": "descripcion"
+                },
+                "entregableId": {
+                  "column": "entregableId"
+                },
+                "estatus": {
+                  "column": "estatus"
+                },
+                "fechaCobroEfectivo": {
+                  "column": "fechaCobroEfectivo"
+                },
+                "fechaFacturacion": {
+                  "column": "fechaFacturacion"
+                },
+                "fechaVencimiento": {
+                  "column": "fechaVencimiento"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "monedaTasaAplicada": {
+                  "column": "monedaTasaAplicada"
+                },
+                "montoUSD": {
+                  "column": "montoUSD"
+                },
+                "numeroCuota": {
+                  "column": "numeroCuota"
+                },
+                "numeroFactura": {
+                  "column": "numeroFactura"
+                },
+                "proyectoId": {
+                  "column": "proyectoId"
+                },
+                "referenciaCobro": {
+                  "column": "referenciaCobro"
+                },
+                "tasaCambioAplicada": {
+                  "column": "tasaCambioAplicada"
+                },
+                "totalCuotas": {
+                  "column": "totalCuotas"
+                }
+              },
+              "namespaceId": "public",
+              "table": "CuotaCXC"
+            }
+          },
+          "EntregablePMO": {
+            "fields": {
+              "codigoHito": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "descripcion": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "estatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "fechaEntregaReal": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "fechaProgramada": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "porcentajeAvance": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "proyectoId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "cuotasCXC": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "entregableId"
+                  ]
+                },
+                "to": {
+                  "model": "CuotaCXC",
+                  "namespace": "public"
+                }
+              },
+              "proyecto": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "proyectoId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Proyecto",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "codigoHito": {
+                  "column": "codigoHito"
+                },
+                "descripcion": {
+                  "column": "descripcion"
+                },
+                "estatus": {
+                  "column": "estatus"
+                },
+                "fechaEntregaReal": {
+                  "column": "fechaEntregaReal"
+                },
+                "fechaProgramada": {
+                  "column": "fechaProgramada"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "porcentajeAvance": {
+                  "column": "porcentajeAvance"
+                },
+                "proyectoId": {
+                  "column": "proyectoId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "EntregablePMO"
+            }
+          },
+          "Proyecto": {
+            "fields": {
+              "clienteId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "codigo": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "codigoCotizador": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "codigoOdoo": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "cotizacionId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "estado": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "fechaFinEstimada": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "fechaInicio": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "modalidadPago": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "nombre": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "responsablePMO": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "cliente": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "clienteId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Cliente",
+                  "namespace": "public"
+                }
+              },
+              "compromisosCXP": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "proyectoId"
+                  ]
+                },
+                "to": {
+                  "model": "CompromisoCXP",
+                  "namespace": "public"
+                }
+              },
+              "cuotasCXC": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "proyectoId"
+                  ]
+                },
+                "to": {
+                  "model": "CuotaCXC",
+                  "namespace": "public"
+                }
+              },
+              "entregables": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "proyectoId"
+                  ]
+                },
+                "to": {
+                  "model": "EntregablePMO",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "clienteId": {
+                  "column": "clienteId"
+                },
+                "codigo": {
+                  "column": "codigo"
+                },
+                "codigoCotizador": {
+                  "column": "codigoCotizador"
+                },
+                "codigoOdoo": {
+                  "column": "codigoOdoo"
+                },
+                "cotizacionId": {
+                  "column": "cotizacionId"
+                },
+                "estado": {
+                  "column": "estado"
+                },
+                "fechaFinEstimada": {
+                  "column": "fechaFinEstimada"
+                },
+                "fechaInicio": {
+                  "column": "fechaInicio"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "modalidadPago": {
+                  "column": "modalidadPago"
+                },
+                "nombre": {
+                  "column": "nombre"
+                },
+                "responsablePMO": {
+                  "column": "responsablePMO"
+                }
+              },
+              "namespaceId": "public",
+              "table": "Proyecto"
+            }
+          }
+        }
+      }
+    }
+  },
+  "storage": {
+    "namespaces": {
+      "public": {
+        "entries": {
+          "table": {
+            "Cliente": {
+              "columns": {
+                "activo": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": true
+                  },
+                  "nullable": false
+                },
+                "contactoEmail": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "contactoNombre": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "contactoTelefono": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "razonSocial": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "rif": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "rif"
+                  ]
+                }
+              ]
+            },
+            "CompromisoCXP": {
+              "columns": {
+                "concepto": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "cuotaCxcAsociadaId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "estatus": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "fechaPagoEfectivo": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "fechaVencimientoCalculada": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "monedaTasaAplicada": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "montoUSD": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": false
+                },
+                "proveedor": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "proyectoId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "rifProveedor": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "soporteComprobante": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "tasaCambioAplicada": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": true
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "CompromisoCXP_cuotaCxcAsociadaId_idx_3e6a23ca"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "cuotaCxcAsociadaId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "CompromisoCXP"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "CuotaCXC"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "CompromisoCXP_proyectoId_idx_41f8efc2"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "proyectoId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "CompromisoCXP"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Proyecto"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "cuotaCxcAsociadaId"
+                  ],
+                  "name": "CompromisoCXP_cuotaCxcAsociadaId_idx_3e6a23ca",
+                  "prefix": "CompromisoCXP_cuotaCxcAsociadaId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "proyectoId"
+                  ],
+                  "name": "CompromisoCXP_proyectoId_idx_41f8efc2",
+                  "prefix": "CompromisoCXP_proyectoId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
+            "CuotaCXC": {
+              "columns": {
+                "bancoReceptor": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "comentarios": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "descripcion": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "entregableId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "estatus": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "fechaCobroEfectivo": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "fechaFacturacion": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "fechaVencimiento": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "monedaTasaAplicada": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "montoUSD": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": false
+                },
+                "numeroCuota": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "numeroFactura": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "proyectoId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "referenciaCobro": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "tasaCambioAplicada": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": true
+                },
+                "totalCuotas": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "CuotaCXC_entregableId_idx_da4c34bf"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "entregableId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "CuotaCXC"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "EntregablePMO"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "CuotaCXC_proyectoId_idx_41f8efc2"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "proyectoId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "CuotaCXC"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Proyecto"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "entregableId"
+                  ],
+                  "name": "CuotaCXC_entregableId_idx_da4c34bf",
+                  "prefix": "CuotaCXC_entregableId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "proyectoId"
+                  ],
+                  "name": "CuotaCXC_proyectoId_idx_41f8efc2",
+                  "prefix": "CuotaCXC_proyectoId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
+            "EntregablePMO": {
+              "columns": {
+                "codigoHito": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "descripcion": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "estatus": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "fechaEntregaReal": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "fechaProgramada": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "porcentajeAvance": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 0
+                  },
+                  "nullable": false
+                },
+                "proyectoId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "EntregablePMO_proyectoId_idx_41f8efc2"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "proyectoId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "EntregablePMO"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Proyecto"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "proyectoId"
+                  ],
+                  "name": "EntregablePMO_proyectoId_idx_41f8efc2",
+                  "prefix": "EntregablePMO_proyectoId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
+            "Proyecto": {
+              "columns": {
+                "clienteId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "codigo": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "codigoCotizador": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "codigoOdoo": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "cotizacionId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "estado": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "fechaFinEstimada": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "fechaInicio": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "modalidadPago": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "nombre": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "responsablePMO": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "Proyecto_clienteId_idx_7ae16308"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "clienteId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Proyecto"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Cliente"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "clienteId"
+                  ],
+                  "name": "Proyecto_clienteId_idx_7ae16308",
+                  "prefix": "Proyecto_clienteId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "codigo"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "id": "public",
+        "kind": "postgres-schema"
+      }
+    },
+    "storageHash": "b49b609453abf063dc0ad48d2f1f4fde764a55c4d9dd3621d71b92f97e1f9d56"
+  },
+  "requiredCapabilities": [
+    "conn.interactiveTransactions",
+    "db.checkConstraint",
+    "db.defaultInInsert",
+    "db.distinctOn",
+    "db.forKeyShare",
+    "db.forNoKeyUpdate",
+    "db.forShare",
+    "db.forUpdate",
+    "db.insertOnConflictSkip",
+    "db.insertOnConflictTarget",
+    "db.insertOnConflictWithoutTarget",
+    "db.jsonAgg",
+    "db.jsonAggWithoutTruncation",
+    "db.lateral",
+    "db.lockNowait",
+    "db.lockOf",
+    "db.lockSkipLocked",
+    "db.outerReferencesInDerivedTables",
+    "db.returning",
+    "db.scalarList"
+  ],
+  "extensions": {},
+  "meta": {},
+  "_generated": {
+    "warning": "⚠️  GENERATED FILE - DO NOT EDIT",
+    "message": "This file is automatically generated by \"prisma contract emit\".",
+    "regenerate": "To regenerate, run: prisma contract emit"
+  }
+}
